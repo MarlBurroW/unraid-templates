@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>sillage</Name>
+  <Repository>ghcr.io/marlburrow/sillage:latest</Repository>
+  <Registry>https://github.com/MarlBurroW/sillage/pkgs/container/sillage</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://marlburrow.github.io/sillage/apple-touch-icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:7317]</WebUI>
+  <Overview>Self-hosted, MIT-licensed workspace that drives the native coding agent CLIs (Claude Code, Codex, OpenCode, Grok Build and more) with your own accounts, so you can review their changes (diffs, Git panel, editor, terminal) and pick up any session from a computer or a phone. Sessions keep running after you close the browser. The agent CLIs are installed from the interface and stored in the data volume. Do not expose the port directly to the Internet: use a reverse proxy or a VPN.</Overview>
+  <Project>https://github.com/MarlBurroW/sillage</Project>
+  <Support>https://github.com/MarlBurroW/sillage/issues</Support>
+  <TemplateURL>https://raw.githubusercontent.com/MarlBurroW/unraid-templates/main/templates/sillage.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/MarlBurroW/sillage/main/README.md</ReadMe>
+  <Category>Tools: Productivity: Other:</Category>
+  <ExtraSearchTerms>coding agent claude code codex opencode grok ai developer workspace</ExtraSearchTerms>
+  <Requires>An account for at least one supported agent CLI (Claude Code, Codex, OpenCode, Grok Build). Create the first administrator account with: docker exec -it sillage node /app/server/cli/user-create.js (or use the first-run tour in the web UI).</Requires>
+  <Changes>
+### 2026-12-02
+- Initial Sillage template.
+  </Changes>
+  <Date>2026-12-02</Date>
+  <Config Name="WebUI Port" Target="7317" Default="7317" Mode="tcp" Description="Port for the Sillage web interface" Type="Port" Display="always" Required="true" Mask="false">7317</Config>
+  <Config Name="Data" Target="/home/node/.local/share/sillage" Default="/mnt/user/appdata/sillage/data" Mode="rw" Description="Database, attachments, worktrees, logs and interface-installed agent CLIs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sillage/data</Config>
+  <Config Name="Config" Target="/home/node/.config/sillage" Default="/mnt/user/appdata/sillage/config" Mode="rw" Description="Optional config.toml" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/sillage/config</Config>
+  <Config Name="Projects" Target="/home/node/workspace" Default="/mnt/user/appdata/sillage/projects" Mode="rw" Description="Your repositories: Sillage projects point to paths under this folder" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sillage/projects</Config>
+  <Config Name="Claude credentials" Target="/home/node/.claude" Default="/mnt/user/appdata/sillage/claude" Mode="rw" Description="Claude Code sign-in and sessions" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/sillage/claude</Config>
+  <Config Name="Codex credentials" Target="/home/node/.codex" Default="/mnt/user/appdata/sillage/codex" Mode="rw" Description="Codex sign-in and sessions" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/sillage/codex</Config>
+  <Config Name="OpenCode data" Target="/home/node/.local/share/opencode" Default="/mnt/user/appdata/sillage/opencode" Mode="rw" Description="OpenCode credentials and sessions" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/sillage/opencode</Config>
+  <Config Name="Grok data" Target="/home/node/.grok" Default="/mnt/user/appdata/sillage/grok" Mode="rw" Description="Grok Build sign-in, sessions and binary" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/sillage/grok</Config>
+</Container>
